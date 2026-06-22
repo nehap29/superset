@@ -21,7 +21,6 @@ from __future__ import annotations
 
 import _thread
 import collections
-import errno
 import logging
 import os
 import platform
@@ -1380,14 +1379,6 @@ def get_first_metric_name(
 ) -> str | None:
     metric_labels = get_metric_names(metrics, verbose_map)
     return metric_labels[0] if metric_labels else None
-
-
-def ensure_path_exists(path: str) -> None:
-    try:
-        os.makedirs(path)
-    except OSError as ex:
-        if not (os.path.isdir(path) and ex.errno == errno.EEXIST):
-            raise
 
 
 def convert_legacy_filters_into_adhoc(  # pylint: disable=invalid-name
