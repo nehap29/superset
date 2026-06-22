@@ -24,6 +24,12 @@ assists people when migrating to a new version.
 
 ## Next
 
+### Removed `AVOID_COLORS_COLLISION` feature flag
+
+The `AVOID_COLORS_COLLISION` feature flag has been removed. The color collision
+avoidance behavior it controlled is now always enabled. If you had this flag in
+your `superset_config.py`, you can safely remove it.
+
 ### Map chart renderer and OpenStreetMap migration behavior
 
 The MapLibre migration for deck.gl charts preserves saved non-Mapbox styles on
